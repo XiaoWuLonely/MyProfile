@@ -2,7 +2,7 @@
 title: MyBlog
 subtitle: 给想法一个可以停留的地方。
 category: 个人博客 / 全栈实践
-period: 2026.04 — 至今
+period: 2026.03 — 至今
 order: 1
 cover: myblog
 coverNote: 概念封面
@@ -13,12 +13,12 @@ github: https://github.com/XiaoWuLonely/MyBlog
 
 ## 把学习，变成可以积累的事情。
 
-一个用于记录技术笔记、资源与项目想法的个人博客，也是我持续练习全栈开发的地方。
+一个用于记录技术笔记、资源与项目想法的全栈个人博客，也是我持续实践边缘部署与性能优化的地方。
 
 ### 我做了什么
 
-独立推进个人博客的开发与上线，将 React、TypeScript 与 Cloudflare 服务组合成完整的网站体验。
+独立推进个人博客的开发、调优与上线：封装配置化统一编辑器复用文章/项目/资源发布流程，接入签名 Cookie 后台鉴权与多级缓存按需刷新，拦截恶意扫描流量并大幅提升页面二次访问速度。
 
 ### 技术留下的痕迹
 
-使用 Next.js 构建页面，Tailwind CSS 组织样式，结合 Cloudflare 与 D1 完成部署和数据存储。
+使用 Next.js（App Router）、Tailwind CSS 与 MDX 构建页面，结合 Cloudflare D1 / KV 完成持久化与增量缓存，并为读写与鉴权模块补充了自动化单元测试。

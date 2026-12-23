@@ -52,11 +52,11 @@ storyAnchors.home = 0;
 storyAnchors.main = 0;
 storyAnchors.works = 14;
 export const projectRoles: Record<string, string> = {
-  myblog: '独立开发与上线',
-  knowflow: '独立构建知识库与流式问答体验',
-  heyue: '四人团队 · 前端开发',
-  zhifu: '团队前端 · 数据可视化',
-  mcdonalds: 'Vue 课程实践',
+  myblog: '独立全栈开发 · 多级缓存与统一编辑器',
+  knowflow: '独立开发 · SSE 流式对话与知识库鉴权',
+  heyue: '四人团队前端 · 校赛二等奖',
+  zhifu: '校级大创已结项 · 中后台与 ECharts 可视化',
+  mcdonalds: 'Vue 课程实践 · 早期练手',
 };
 
 const stops = storyScenes.flatMap((scene) => [scene.read, scene.leave]);
