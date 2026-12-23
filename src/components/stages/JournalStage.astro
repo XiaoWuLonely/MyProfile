@@ -184,15 +184,20 @@ import cover from '../../assets/myblog-cover.png';
     margin: 0 12px;
     color: var(--rust);
   }
-  @media (max-width: 1023px) {
+  @media (max-width: 1160px) and (min-width: 768px) {
     .journal-leaf {
       padding: 20px 12px;
     }
+    .journal-cover-title,
     .journal-page-title {
-      font-size: 23px;
+      font-size: clamp(16px, 1.9vw, 22px);
+      white-space: nowrap;
+    }
+    .journal-index {
+      font-size: 8px;
     }
     .journal-letter {
-      font-size: 110px;
+      font-size: clamp(84px, 9.5vw, 118px);
     }
   }
   @media (max-width: 767px) {

@@ -60,7 +60,48 @@ export function initializeStory() {
       document.documentElement.dataset.experience = 'reading';
       history.scrollRestoration = originalRestoration;
       switching = false;
-      return () => {};
+      let readingFrame = 0;
+      let shownReadingScene = '';
+      const syncReadingChrome = () => {
+        readingFrame = 0;
+        const maxScroll = Math.max(
+          1,
+          document.documentElement.scrollHeight - innerHeight,
+        );
+        const ratio = gsap.utils.clamp(0, 1, scrollY / maxScroll);
+        if (progressLine) progressLine.style.transform = `scaleX(${ratio})`;
+        const anchorY = innerHeight * 0.38;
+        let activePanel = panels[0];
+        for (const panel of panels) {
+          if (panel.getBoundingClientRect().top <= anchorY) activePanel = panel;
+        }
+        const activeId = activePanel?.id ?? 'home';
+        if (activeId === shownReadingScene) return;
+        shownReadingScene = activeId;
+        const scene =
+          storyScenes.find((s) => s.id === activeId) ?? storyScenes[0];
+        stage.dataset.scene = scene.id;
+        if (chapterLabel && chapterLabel.textContent !== scene.label)
+          chapterLabel.textContent = scene.label;
+        const group = scene.id.startsWith('project-') ? 'works' : scene.id;
+        navLinks.forEach((link) => {
+          if (link.hash === `#${group}`)
+            link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      };
+      const onReadingScroll = () => {
+        if (!readingFrame)
+          readingFrame = requestAnimationFrame(syncReadingChrome);
+      };
+      syncReadingChrome();
+      window.addEventListener('scroll', onReadingScroll, { passive: true });
+      window.addEventListener('resize', onReadingScroll, { passive: true });
+      return () => {
+        cancelAnimationFrame(readingFrame);
+        window.removeEventListener('scroll', onReadingScroll);
+        window.removeEventListener('resize', onReadingScroll);
+      };
     }
     document.documentElement.classList.add('story-active');
     document.documentElement.dataset.experience = 'journey';
