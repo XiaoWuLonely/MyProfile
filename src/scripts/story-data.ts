@@ -52,7 +52,7 @@ storyAnchors.home = 0;
 storyAnchors.main = 0;
 storyAnchors.works = 14;
 export const projectRoles: Record<string, string> = {
-  myblog: '独立全栈开发 · 多级缓存与统一编辑器',
+  myblog: '独立全栈开发 · 缓存优化与统一编辑器',
   knowflow: '独立开发 · SSE 流式对话与知识库鉴权',
   heyue: '四人团队前端 · 校赛二等奖',
   zhifu: '校级大创已结项 · 中后台与 ECharts 可视化',
