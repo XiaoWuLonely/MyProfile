@@ -60,7 +60,7 @@ import cover from '../../assets/myblog-cover.png';
       <span class="journal-seed" aria-hidden="true">
         ✳
       </span>
-      <p class="journal-index">Next.js / Cloudflare / D1</p>
+      <p class="journal-index">React / Cloudflare / D1</p>
       <span class="journal-bookmark" aria-hidden="true"></span>
     </div>
   </div>
@@ -75,6 +75,19 @@ import cover from '../../assets/myblog-cover.png';
   }
   .stage-myblog .scene-copy {
     width: 28%;
+  }
+  .stage-myblog .scene-copy::before {
+    content: '';
+    position: absolute;
+    inset: -52px -48px;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse closest-side,
+      #f5eddff2 38%,
+      #f5eddf90 68%,
+      transparent 100%
+    );
   }
   .journal-stage {
     position: relative;
@@ -160,6 +173,9 @@ import cover from '../../assets/myblog-cover.png';
   .journal-last {
     background: #e5dac1;
   }
+  .journal-last .journal-index {
+    padding-right: 26px;
+  }
   .journal-seed {
     align-self: center;
     font-size: 55px;
@@ -195,6 +211,15 @@ import cover from '../../assets/myblog-cover.png';
     }
     .journal-index {
       font-size: 8px;
+    }
+    .journal-last .journal-index {
+      padding-right: 20px;
+    }
+    .journal-bookmark {
+      width: 13px;
+      height: 52px;
+      bottom: -18px;
+      right: 10px;
     }
     .journal-letter {
       font-size: clamp(84px, 9.5vw, 118px);
@@ -288,6 +313,15 @@ import cover from '../../assets/myblog-cover.png';
     }
     .journal-index {
       font-size: 8px;
+    }
+    .journal-last .journal-index {
+      padding-right: 20px;
+    }
+    .journal-bookmark {
+      width: 13px;
+      height: 52px;
+      bottom: -18px;
+      right: 10px;
     }
   }
 </style>

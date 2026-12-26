@@ -418,9 +418,9 @@
 }
 .growth-thread {
   position: absolute;
-  inset: 58px 0 auto;
+  inset: 68px 0 auto;
   width: 100%;
-  height: 150px;
+  height: 52px;
   z-index: 0;
   pointer-events: none;
   opacity: 0.45;
